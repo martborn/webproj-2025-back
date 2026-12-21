@@ -1,0 +1,85 @@
+databaseChangeLog:
+  - changeSet:
+      id: 002-create-startup
+      author: taltech
+      changes:
+        - createTable:
+            tableName: startup
+            columns:
+              - column:
+                  name: id
+                  type: BIGSERIAL
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: name
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column: { name: industry, type: VARCHAR(100) }
+              - column: { name: stage, type: VARCHAR(50) }
+              - column: { name: short_description, type: VARCHAR(1024) }
+              - column: { name: logo_url, type: VARCHAR(512) }
+              - column:
+                  name: valuation
+                  type: "DECIMAL(19,2)"
+                  defaultValueNumeric: 0
+              - column:
+                  name: raised
+                  type: "DECIMAL(19,2)"
+                  defaultValueNumeric: 0
+              - column:
+                  name: min_ticket
+                  type: "DECIMAL(19,2)"
+                  defaultValueNumeric: 0
+              - column:
+                  name: max_ticket
+                  type: "DECIMAL(19,2)"
+                  defaultValueNumeric: 0
+
+  - changeSet:
+      id: 003-create-investment
+      author: taltech
+      changes:
+        - createTable:
+            tableName: investment
+            columns:
+              - column:
+                  name: id
+                  type: BIGSERIAL
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: user_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: startup_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: amount
+                  type: "DECIMAL(19,2)"
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  constraints:
+                    nullable: false
+        - addForeignKeyConstraint:
+            baseTableName: investment
+            baseColumnNames: user_id
+            referencedTableName: users
+            referencedColumnNames: id
+            constraintName: fk_investment_user
+        - addForeignKeyConstraint:
+            baseTableName: investment
+            baseColumnNames: startup_id
+            referencedTableName: startup
+            referencedColumnNames: id
+            constraintName: fk_investment_startup

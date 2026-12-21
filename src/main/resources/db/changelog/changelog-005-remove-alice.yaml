@@ -1,0 +1,11 @@
+databaseChangeLog:
+  - changeSet:
+      id: 005-remove-alice
+      author: taltech
+      changes:
+        - delete:
+            tableName: investment
+            where: "user_id = (SELECT id FROM users WHERE email = 'alice@example.com')"
+        - delete:
+            tableName: users
+            where: "email = 'alice@example.com'"

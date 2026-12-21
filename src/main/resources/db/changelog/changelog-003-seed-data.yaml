@@ -1,0 +1,33 @@
+databaseChangeLog:
+  - changeSet:
+      id: 004-seed-users
+      author: taltech
+      changes:
+        - insert:
+            tableName: users
+            columns:
+              - column: { name: username, value: "alice" }
+              - column: { name: role, value: "USER" }
+              - column: { name: email, value: "alice@example.com" }
+              - column: { name: password, value: "{noop}testpass" }   # dev only
+              - column: { name: full_name, value: "Alice Example" }
+              - column: { name: account, valueNumeric: 1000.00 }
+              - column: { name: account_number, value: "EE1234567890123456" }
+
+  - changeSet:
+      id: 005-seed-startups
+      author: taltech
+      changes:
+        - insert:
+            tableName: startup
+            columns:
+              - column: { name: id, valueNumeric: 101 }
+              - column: { name: name, value: "DeepSense AI" }
+              - column: { name: industry, value: "AI" }
+              - column: { name: stage, value: "SEED" }
+              - column: { name: short_description, value: "Edge AI for robotics" }
+              - column: { name: logo_url, value: "/assets/deepsense.png" }
+              - column: { name: valuation, valueNumeric: 3000000 }
+              - column: { name: raised, valueNumeric: 450000 }
+              - column: { name: min_ticket, valueNumeric: 50 }
+              - column: { name: max_ticket, valueNumeric: 5000 }

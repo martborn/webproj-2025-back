@@ -1,0 +1,12 @@
+databaseChangeLog:
+  - changeSet:
+      id: 010-add-tx-index-sender-recipient-created
+      author: you
+      changes:
+        - createIndex:
+            indexName: idx_tx_sender_recipient_created
+            tableName: transactions
+            columns:
+              - column: { name: sender_id }
+              - column: { name: recipient_id }
+              - column: { name: created_at }
